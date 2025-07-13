@@ -1,0 +1,19 @@
+.right {}
+
+.right__title {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 40px;
+    letter-spacing: -1.2%;
+}
+
+.right__text {
+    font-family: "Suisse Int'l", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0%;
+    color: rgba(162, 162, 162, 1);
+    padding-top: 40px;
+    line-height: 21px;
+}

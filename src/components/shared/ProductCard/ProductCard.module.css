@@ -1,0 +1,231 @@
+.product-card {
+  max-width: 401.33px;
+  height: 100%;
+
+  border-radius: 8px; 
+  overflow: hidden;
+  position: relative;
+  background-color: rgba(234, 232, 230, 1); 
+  
+}
+
+.product-card__inner {
+  margin: 12px; 
+}
+
+.product-card__inner>*:first-child {
+  position: relative;
+  z-index: 2;
+}
+
+.product-card__image {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  border-radius: 8px 8px 0 0; 
+  position: absolute;
+  z-index: 1;
+}
+
+.product-card__image img {
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center -115px;
+  aspect-ratio: 0.8;
+  display: block;
+}
+
+.product-cart__colors > *:first-child {
+  padding: 12px 0 0 12px;
+}
+
+.product-card__info {
+  background-color: rgba(255, 255, 255, 0.8); /* белый с 80% непрозрачности */
+
+  border-radius: 10px;
+  padding: 16px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 308px;
+  min-width: 300px;
+  z-index: 2;
+  position: relative;
+}
+
+.product-card__title {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 23px;
+  color: rgba(19, 17, 17, 1);
+  letter-spacing: -1px;
+  word-break: break-word;
+  white-space: normal;
+  display: block;
+  max-width: 100%;
+}
+
+.product-card__prices {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-card__old-price {
+  font-size: 15px;
+  line-height: 19px;
+  letter-spacing: -.01em;
+  text-decoration: line-through;
+  color: rgba(89, 89, 89, 1);
+}
+
+.product-card__new-price {
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -1px;
+  color: rgba(29, 28, 27, 1);
+}
+
+
+.product-card__more {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card__bottom {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-height: 44px;
+  margin-top: 17px;
+}
+
+.product-card__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__arrow svg {
+  max-width: 16px;
+  max-height: 16px;
+}
+
+@media (max-width: 640px) {
+  .product-card {
+    flex: 0 0 auto;
+    /* width: 260px; */
+    /* min-width: 260px; */
+    width: 100%;
+    /* height: 350px; */
+    height:auto;
+    background-color: rgba(234, 232, 230, 1);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .product-card__image {
+    width: 100%;
+    /* height: 260px; подгон под макет */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+
+  .product-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center -150px;
+    display: block;
+  }
+
+  .product-card__inner {
+    margin: 12px;
+    padding: 0;
+  }
+
+  .product-cart__colors > *:first-child {
+    padding: 12px 0 0 12px;
+    z-index: 2;
+    position: relative;
+  }
+
+  .product-card__info {
+    /* position: relative;
+    z-index: 2;
+    margin-top: 220px; 
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between; */
+    margin-top:260px;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .product-card__title {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgba(19, 17, 17, 1);
+    letter-spacing: -1px;
+    word-break: break-word;
+    white-space: normal;
+    display: block;
+    max-width: 100%;
+  }
+
+  .product-card__prices {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .product-card__old-price {
+    font-size: 14px;
+    line-height: 18px;
+    text-decoration: line-through;
+    color: rgba(89, 89, 89, 1);
+  }
+
+  .product-card__new-price {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgba(29, 28, 27, 1);
+  }
+
+  .product-card__bottom {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+  }
+
+  .product-card__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-card__arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+

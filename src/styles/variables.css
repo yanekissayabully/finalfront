@@ -1,0 +1,16 @@
+:root {
+    --header-max-width: 1338px;
+    --general-font-size: 16px;
+    --general-color: #131111;
+    --general-max-width: 1190px;
+    --accent-color: #2F4F45;
+    --accent-color-opacity: rgba(31, 56, 48, 0.1);
+    --letter-space: -0.03em;
+    --line-height: 120%;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --general-color: #131111;
+    }
+}

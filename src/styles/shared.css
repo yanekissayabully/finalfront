@@ -1,0 +1,77 @@
+/* CONTAINER STYLES */
+
+._container {
+    max-width: calc(var(--general-max-width));
+    /* width: 100%;  footer's width is too big*/
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+._container-bigger {
+    max-width: calc(var(--header-max-width));
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* TITLE */
+.title {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 48px;
+    letter-spacing: -1.2px;
+    vertical-align: middle;
+}
+
+/* BUTTON STYLES */
+
+.btn button {
+    cursor: pointer;
+}
+
+/* IMAGE BASE STYLES */
+
+._img {
+    position: relative;
+    overflow: hidden;
+}
+
+._img img {
+    position: absolute; 
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+}
+@media (max-width: 768px) {
+    ._img img {
+        position: relative;
+    }
+}
+
+/* ICON STYLES */
+.icon {
+    position: relative;
+}
+
+.icon__notification {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    min-width: 16px;
+    height: 16px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    font-weight: 500;
+    font-size: 10px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.icon__notification img {
+    max-width: 7px;
+    max-height: 4px;
+}

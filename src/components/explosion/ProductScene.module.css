@@ -1,0 +1,29 @@
+.product-model {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 660.8px;
+    /* width: 100%; */
+    width: 500px;
+    margin: 0 auto;
+    margin-top: 56px;
+}
+
+@media (max-width: 600px) {
+    .product-model {
+        width: 100%;
+        height:540px;
+    }
+}
+
+.product-model>*:first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.width {
+    min-width: 350px;
+}

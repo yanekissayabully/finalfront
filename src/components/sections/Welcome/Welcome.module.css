@@ -1,0 +1,267 @@
+.welcome {
+    width: 100%;
+}
+
+.welcome__container {
+    margin-top: 32px;
+    padding: 0;
+}
+
+.welcome__inner {
+    display: flex;
+    /* transition: transform 0.5s ease-in-out; */
+    /* will-change: transform; */
+    /* touch-action: pan-y; */
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .welcome__inner {
+        flex-direction: column;
+    }
+}
+
+.welcome__title {
+    font-weight: 500;
+    position: relative;
+    z-index: -3;
+    text-align: center;
+    color: var(--general-color);
+
+    white-space: normal; /* разрешаем перенос строк */
+  word-break: break-word; /* переносим длинные слова */
+}
+
+.welcome__title_short {
+    font-size: calc(280px * 0.6);
+    line-height: 70%;
+    letter-spacing: -3.2px;
+    margin-top: 88px;
+}
+
+@media (max-width: 768px) {
+    .welcome__title {
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
+  }
+    .welcome__title_short {
+        font-size: calc(140px * 0.6);
+        margin-top: 98px;
+    }
+}
+
+.welcome__title_long {
+    font-size: calc(120px * 0.4);
+    line-height: 87px;
+    margin-top: 64px;
+}
+
+@media (max-width: 768px) {
+    .welcome__title_long {
+        font-size: calc(60px * 0.4);
+        line-height: 1.2;
+        margin-top: 64px;
+    }
+}
+
+/* .welcome__img {
+    position: absolute;
+    padding: calc(1067 / 1190 * 85% / 2);
+    top: 15%;
+    left: 15%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.welcome__img img {
+    position: absolute;
+
+
+    top: 0;
+    left: 0;
+
+    object-position: center -150px;
+} */
+
+.welcome__img {
+    width: 100%;
+    max-width: 400px; /* или сколько хочешь */
+    margin: 0 auto;
+    aspect-ratio: 1/1 /* если хочешь конкретное соотношение */
+}
+
+.welcome__img img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center -150px;
+}
+
+
+
+@media (max-width: 768px) {
+    .welcome__img {
+        padding-top: 0; /* Убираем фиксированный паддинг */
+        margin: 20px auto; /* Центрируем */
+    }
+}
+
+
+
+/* .welcome__info {
+    margin-top: calc(401px * 0.9);
+} */
+
+@media (max-width: 768px) {
+    .welcome__info {
+        margin-top: 30px;
+        width: 90%;
+    }
+}
+
+.welcome__info_margin {
+    margin-top: 0px;
+}
+
+.welcome__info>*:last-child {
+    margin-bottom: 32px;
+}
+
+.info__option {
+    background-color: rgba(19, 17, 17, 0.4);
+    backdrop-filter: blur(64px);
+    box-sizing: border-box;
+    border: 4px solid transparent;
+}
+
+.option {
+    display: inline-flex;
+    border-radius: 100px;
+    max-width: 300px;
+    width: 100%;
+    font-family: "Graphik" !important;
+}
+
+@media (max-width: 768px) {
+    .option {
+        max-width: 100%;
+    }
+}
+
+.option__item {
+    padding: 12px 0px;
+    line-height: 16px;
+    letter-spacing: 0px;
+    color: white;
+    flex: 1 1 50%;
+    text-align: center;
+    cursor: pointer;
+}
+
+.option__item_selected {
+    color: black !important;
+    background-color: white;
+    border-radius: 28px;
+    font-weight: 500;
+}
+
+.info__items {
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.info__item {
+    flex: 0 1 20%;
+    height: 4px;
+    background-color: rgba(19, 17, 17, 0.4);
+    backdrop-filter: blur(64px);
+    margin: 15.5px 8px;
+    border-radius: 2px;
+}
+
+.info__item_width {
+    flex: 0 1 100%;
+}
+
+.info__item_selected {
+    background-color: var(--accent-color);
+}
+
+.welcome__price {
+    width: 100%;
+    z-index: 10;
+    background-color: #1D1C1B;
+    color: white;
+}
+
+.configure__inner {
+    padding: 48px 0 48px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+    .configure__inner {
+        padding: 24px 48px 24px 24px;
+        flex-wrap: wrap;
+    }
+}
+
+.configure__material {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+  .configure__material {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px; /* удобно контролировать расстояние */
+  }
+
+  .configure__material > * {
+    width: 100%;
+  }
+}
+
+
+
+.configure__material>*:not(:first-child) {
+    margin-left: 56px;
+}
+
+@media (max-width: 768px) {
+    .configure__material>*:not(:first-child) {
+        margin-left: 0;
+        margin-top: 24px;
+    }
+}
+
+.welcome__imgScroller {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+}
+
+.welcome__imgScroller img {
+    flex: 0 0 auto;
+    width: 80vw;
+    max-width: 400px;
+    height: auto;
+    border-radius: 12px;
+    scroll-snap-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    /* object-position: center -500px; */
+}
+
+.welcome__imgScroller img.active {
+    box-shadow: 0 0 0 3px var(--accent-color);
+}
+
+

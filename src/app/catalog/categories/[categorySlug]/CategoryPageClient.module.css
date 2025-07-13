@@ -1,0 +1,128 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__content {
+    margin-top: 94.5px;
+    color: #666666;
+    padding: 12px 16px;
+    overflow: auto;
+}
+
+.header__title {
+    font-family: "Suisse Int'l", sans-serif;
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 46px;
+    letter-spacing: -0.02em;
+    color: #131111;
+    margin-top: 84px;
+    text-align: center;
+}
+
+.header__filters {
+    display: flex;
+    margin-top: 24px;
+    align-items: center;
+}
+
+.header__filters > *:not(:first-child) {
+    margin-left: 14px;
+}
+
+.header__found {
+    line-height: 24px;
+}
+
+
+.header__searches {
+    margin-top: 23px;
+    display: flex;
+    align-items: center;
+}
+
+.header__searches > *:not(:first-child) {
+    margin-left: 24px;
+}
+
+.searches__title {
+    font-weight: 500;
+    font-size: 18px;
+}
+
+.header__searches > * {
+    line-height: 24px;
+}
+
+.scroll-target {
+  scroll-margin-top: 70px;
+}
+
+.searches__link {
+    cursor: pointer;
+}
+
+.searches__link_selected {
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .header__title {
+    font-size: 32px;
+    line-height: 38px;
+    margin-top: 32px; /* уменьшен */
+    margin-bottom: 12px; /* добавлен отступ вниз */
+  }
+
+  .header__content {
+    margin-top: 48px;
+    padding: 12px;
+  }
+
+  .header__filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+    gap: 10px;
+  }
+
+  .header__filters > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Переносим найдено вниз */
+  .header__found {
+    font-size: 14px;
+    white-space: nowrap;
+    margin-top: 12px;
+    margin-left: 0;
+    display: block;
+  }
+
+  .header__searches {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .header__searches > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .searches__title {
+    font-size: 16px;
+    flex: 0 0 auto;
+  }
+
+  .searches__link {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,91 @@
+.block__text {
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -1.2px;
+}
+
+.block__text:not(:first-child) {
+    margin-top: 48px;
+}
+
+.block__images {
+    margin-top: 40px;
+}
+
+.images {
+    display: flex;
+    justify-content: space-between;
+}
+
+.images>* {
+    flex: 0 1 33.33%;
+    padding: calc(218 / 735 * 100% / 2);
+}
+
+.images>*:not(:first-child) {
+    margin-left: 40px;
+}
+
+.block__desc {
+    font-family: "Suisse Int'l", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 21px;
+    margin-top: 40px;
+    color: rgba(162, 162, 162, 1);
+}
+
+.action__title {
+    font-size: 32px;
+    line-height: 48px;
+    letter-spacing: -1.2px;
+    font-weight: 500;
+}
+
+.block__action {
+    padding: 24px 0px;
+    border-top: 1px solid rgba(19, 17, 17, 0.2);
+    border-bottom: 1px solid rgba(19, 17, 17, 0.2);
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    cursor: pointer;
+}
+
+.action__round {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(48px);
+}
+
+.action__img {
+    width: 24px;
+    height: 24px;
+}
+
+
+
+@media (max-width: 768px) {
+  
+  ._img img{
+    height: 100%;
+    position:relative !important;
+  }
+
+  .images > * {
+    flex: 0 1 100%; /* Каждое изображение занимает всю ширину */
+    padding: 8px; /* Уменьшим паддинги */
+    margin-left: 0 !important; /* Сбрасываем отступы слева */
+  }
+
+  .action__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}

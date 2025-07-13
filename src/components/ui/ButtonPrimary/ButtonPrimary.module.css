@@ -1,0 +1,28 @@
+.btn__item {
+    background: transparent;
+    padding: 12px 23px;
+    color: white;
+    border-radius: 28px;
+    border: 1px solid var(--accent-color);
+
+    line-height: 24px;
+    font-size: 16px;
+}
+
+.btn__item_white {
+    border: 1px solid white;
+}
+
+.btn__item_padding {
+    padding: 32.5px 23px;
+}
+
+.btn__item_selected {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-color-opacity);
+}
+
+.btn__item_selected_light {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: var(--accent-color);
+}

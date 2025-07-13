@@ -1,0 +1,72 @@
+.items {
+    background-color: var(--general);
+}
+
+.items__inner {
+    display: flex;
+}
+
+.items__count {
+    margin-right: calc(340 / 1584 * 100%);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 30px;
+    color: rgba(162, 162, 162, 1);
+}
+
+.items__current {
+    color: white;
+}
+
+.items__list {
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: auto; /* для плавности на iOS */
+    /* overflow:auto; */
+    scroll-behavior: smooth;
+}
+
+.items__list>*:not(:first-child) {
+    margin-left: 40px;
+}
+
+.items__list>* {
+    width: 347px;
+    scroll-snap-align: start;
+}
+
+
+
+.items__list {
+    display: flex;
+    overflow-x: auto;       /* Добавляем горизонтальную прокрутку */
+    overflow-y: hidden;     /* Отключаем вертикальную прокрутку */
+    white-space: nowrap;    /* Предотвращаем перенос строк */
+    padding-bottom: 10px;   /* Добавим отступ для скроллбара */
+    scrollbar-width: thin;  /* Настройка для Firefox */
+    gap: 40px;              /* Вместо margin между элементами */
+    scrollbar-width: thin;           /* Firefox */
+    scrollbar-color: #999 #f0f0f0;   /* Firefox */
+}
+
+.items__list::-webkit-scrollbar {
+    height: 8px;
+}
+.items__list::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.items__list::-webkit-scrollbar-thumb {
+        background: #aaa;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+.items__list::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+.items__list > * {
+    flex: 0 0 auto;         /* Не даём элементам сжиматься и переноситься */
+    width: 347px;
+}
