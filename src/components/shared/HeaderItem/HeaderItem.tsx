@@ -20,14 +20,19 @@ function HeaderItem({ category, childrenCategories }: HeaderItemProps) {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <Link href={`/catalog/categories/${category.slug}`} prefetch={true}>
+      <Link href={`/catalog/categories/${category.slug}`} prefetch={true} className={styles.categoryLink}>
         <span>{category.name}</span>
       </Link>
+
       {childrenCategories.length > 0 && open && (
         <ul className={styles.dropdown}>
           {childrenCategories.map((child) => (
             <li className={styles.dropdownItem} key={child.id}>
-              <Link href={`/catalog/categories/${child.slug}`} prefetch={true}>
+              <Link
+                href={`/catalog/categories/${child.slug}`}
+                prefetch={true}
+                className={styles.dropdownLink}
+              >
                 {child.name}
               </Link>
             </li>
