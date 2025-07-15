@@ -4,8 +4,8 @@ import { ColorConfigureEdit } from "../../shared/ColorConfigureEdit/ColorConfigu
 import { Product } from "@/types/product";
 import ButtonFilter from "@/components/ui/ButtonFilter/ButtonFilter";
 import { Color } from "@/types/color";
-import { useEffect, useState, Suspense } from "react";
-import ProductSceneConfigurator from "@/components/explosion/ProductSceneConfigurator";
+import { useEffect, useState } from "react";
+// import ProductSceneConfigurator from "@/components/explosion/ProductSceneConfigurator";
 import SafeProductScene from "@/components/explosion/SafeProductScene";
 
 import ConfiguratorModal from "./ConfiguratorModal";
