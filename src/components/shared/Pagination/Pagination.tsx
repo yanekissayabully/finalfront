@@ -38,7 +38,11 @@ export default function Pagination({
         </div>
         <ul className={styles.pagination__items}>
           {pages.map((pageNumber) => (
-            <li key={pageNumber} onClick={() => handlePageClick(pageNumber)}>
+            <li
+              key={pageNumber}
+              className={styles.item}
+              onClick={() => handlePageClick(pageNumber)}
+            >
               <PageNumberItem
                 pageNumber={pageNumber}
                 isSelected={pageNumber === currentPage}
