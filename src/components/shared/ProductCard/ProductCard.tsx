@@ -17,7 +17,8 @@ const ProductCard: React.FC<ProductShort> = ({
   images,
   material_colors,
 }) => {
-  const [colors, setColors] = useState<ColorItem[]>([]);
+  const [colors,
+     setColors] = useState<ColorItem[]>([]);
   const [selectedColor, setSelectedColor] = useState<ColorItem | undefined>(
     undefined
   ); 
@@ -90,10 +91,13 @@ const ProductCard: React.FC<ProductShort> = ({
             width={400} // фиксированная ширина карточки.
             height={500} // или другую подходящую высоту.
             loading="lazy"
+            placeholder="blur"
+   blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjZjVmNWY1Ii8+Cjwvc3ZnPgo="
+
           />
         </div>
         <div className={styles["product-card__inner"]}>
-          <div className={styles["product-cart__colors"]}>
+          <div className={styles["product-cart__colors"]} style={{ display: "none" }}>
             <ColorProductList
               colorData={colors}
               onColorSelect={handleColorSelect}
