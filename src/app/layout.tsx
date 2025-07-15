@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Footer from "@/components/layout/Footer/Footer";
 import Subscribe from "@/components/sections/Subscripbe/Subscribe";
 import PageLoader from "@/components/layout/PageLoader/PageLoader"; // Import the new component
+import { Suspense } from "react";
 
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -22,7 +23,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <PageLoader /> {/* Add the loader here */}
+        <Suspense fallback={null}>
+          <PageLoader /> {/* Add the loader here */}
+        </Suspense>
         {children}
         <Subscribe />
         <Footer />
