@@ -1,6 +1,6 @@
 "use client";
-import Header from '@/components/layout/Header/Header';
-import styles from './CartContent.module.css';
+import HeaderForClient from "@/components/layout/Header/HeaderForClient";
+import styles from "./CartContent.module.css";
 import { useEffect, useState } from "react";
 
 export default function CartContent() {
@@ -22,7 +22,10 @@ export default function CartContent() {
     }
   }, []);
 
-  const totalPrice = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const totalPrice = cartItems.reduce(
+    (acc, item) => acc + item.price * item.quantity,
+    0
+  );
 
   const clearCart = () => {
     localStorage.removeItem("cartItems");
@@ -31,7 +34,7 @@ export default function CartContent() {
 
   return (
     <div className={styles.emptyCard}>
-      <Header />
+      <HeaderForClient />
       <div style={{ padding: "20px", color: "#222" }}>
         {cartItems.length === 0 ? (
           <div style={{ fontSize: "22px" }}>Корзина пуста</div>
@@ -51,14 +54,22 @@ export default function CartContent() {
                     fontSize: "18px",
                   }}
                 >
-                  <strong>{item.name}</strong><br />
-                  Цена: {item.price} {item.currency}<br />
+                  <strong>{item.name}</strong>
+                  <br />
+                  Цена: {item.price} {item.currency}
+                  <br />
                   Количество: {item.quantity}
                 </li>
               ))}
             </ul>
 
-            <div style={{ fontSize: "24px", marginTop: "30px", fontWeight: "bold" }}>
+            <div
+              style={{
+                fontSize: "24px",
+                marginTop: "30px",
+                fontWeight: "bold",
+              }}
+            >
               Итого: {totalPrice.toFixed(2)} {cartItems[0]?.currency}
             </div>
 

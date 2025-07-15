@@ -1,5 +1,5 @@
 "use client";
-import Header from "@/components/layout/Header/Header";
+import HeaderForClient from "@/components/layout/Header/HeaderForClient";
 import styles from "./page.module.css";
 // import MapPage from "@/components/sections/Map/MapPage";
 import GeneralInfo from "@/components/shared/GeneralInfo/GeneralInfo";
@@ -8,7 +8,6 @@ import GeneralInfoRightDown from "@/components/shared/GeneralInfoRightDown/Gener
 import GeneralInfoLeftDown from "@/components/shared/GeneralInfoLeftDown/GeneralInfoLeftDown";
 import FAQ from "@/components/sections/FAQ/FAQ";
 
-
 export default function Home() {
   const rightContentDown = <GeneralInfoRightDown />;
   const leftContentDown = <GeneralInfoLeftDown />;
@@ -16,9 +15,9 @@ export default function Home() {
 
   return (
     <>
-      <Header />
-      <div className={[styles['main-title'], '_container-bigger'].join(' ')}>
-        <div className={[styles['main-title__inner']].join(' ')}>
+      <HeaderForClient />
+      <div className={[styles["main-title"], "_container-bigger"].join(" ")}>
+        <div className={[styles["main-title__inner"]].join(" ")}>
           LEKA BEAUTY
         </div>
       </div>

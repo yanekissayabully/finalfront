@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Header from "@/components/layout/Header/Header";
+import HeaderForClient from "@/components/layout/Header/HeaderForClient";
 import styles from "./page.module.css";
 
 export default function WarrantyPage() {
@@ -29,20 +29,23 @@ export default function WarrantyPage() {
 
   return (
     <>
-      <Header />
+      <HeaderForClient />
       <div className={styles.page}>
         <h1 className={styles.title}>Гарантия на продукцию LEKA Beauty</h1>
         <p className={styles.subtitle}>
-          Мы уверены в качестве своей мебели и берём на себя ответственность перед каждым клиентом.
+          Мы уверены в качестве своей мебели и берём на себя ответственность
+          перед каждым клиентом.
         </p>
 
         <section className={styles.block}>
           <h2 className={styles.blockTitle}>Срок гарантии</h2>
           <p className={styles.blockText}>
-            Гарантийный срок на продукцию — <strong>12 месяцев</strong> с момента покупки.
+            Гарантийный срок на продукцию — <strong>12 месяцев</strong> с
+            момента покупки.
           </p>
           <p className={styles.blockText}>
-            Гарантия распространяется на конструктивные элементы мебели, каркасы, механизмы подъёма и вращения.
+            Гарантия распространяется на конструктивные элементы мебели,
+            каркасы, механизмы подъёма и вращения.
           </p>
         </section>
 
@@ -50,19 +53,39 @@ export default function WarrantyPage() {
           <h2 className={styles.blockTitle}>Что входит в гарантию</h2>
           <ul className={styles.list}>
             <li>
-              <Image src="/icons/accept.png" alt="tool" width={20} height={20} />
+              <Image
+                src="/icons/accept.png"
+                alt="tool"
+                width={20}
+                height={20}
+              />
               Заводской брак
             </li>
             <li>
-              <Image src="/icons/accept.png" alt="check" width={20} height={20} />
+              <Image
+                src="/icons/accept.png"
+                alt="check"
+                width={20}
+                height={20}
+              />
               Дефекты швов или фурнитуры
             </li>
             <li>
-              <Image src="/icons/accept.png" alt="check" width={20} height={20} />
+              <Image
+                src="/icons/accept.png"
+                alt="check"
+                width={20}
+                height={20}
+              />
               Поломка механизма при нормальной эксплуатации
             </li>
             <li>
-              <Image src="/icons/accept.png" alt="check" width={20} height={20} />
+              <Image
+                src="/icons/accept.png"
+                alt="check"
+                width={20}
+                height={20}
+              />
               Шаткость при правильной сборке
             </li>
           </ul>
@@ -72,15 +95,30 @@ export default function WarrantyPage() {
           <h2 className={styles.blockTitle}>Что не покрывается</h2>
           <ul className={styles.list}>
             <li>
-              <Image src="/icons/error.png" alt="block" width={20} height={20} />
+              <Image
+                src="/icons/error.png"
+                alt="block"
+                width={20}
+                height={20}
+              />
               Механические повреждения по вине клиента
             </li>
             <li>
-              <Image src="/icons/error.png" alt="warning" width={20} height={20} />
+              <Image
+                src="/icons/error.png"
+                alt="warning"
+                width={20}
+                height={20}
+              />
               Следы от химии, влаги, жары
             </li>
             <li>
-              <Image src="/icons/error.png" alt="block" width={20} height={20} />
+              <Image
+                src="/icons/error.png"
+                alt="block"
+                width={20}
+                height={20}
+              />
               Неправильная сборка
             </li>
           </ul>
@@ -107,7 +145,9 @@ export default function WarrantyPage() {
             {faqData.map((item, index) => (
               <div
                 key={index}
-                className={`${styles.faqItem} ${openIndex === index ? styles.open : ""}`}
+                className={`${styles.faqItem} ${
+                  openIndex === index ? styles.open : ""
+                }`}
                 onClick={() => toggleFAQ(index)}
               >
                 <div className={styles.faqQuestion}>{item.q}</div>

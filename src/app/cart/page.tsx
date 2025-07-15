@@ -10,7 +10,7 @@ import ModalInvoicePayment from "@/components/ui/Modal/ModalInvoicePayment";
 import ModalUnifiedResult from "@/components/ui/Modal/ModalUnifiedResult";
 import { sendTelegramMessage } from "@/lib/sendTelegramMessage";
 import Toggle from "@/components/ui/Toggle/Toggle";
-import Header from "@/components/layout/Header/Header";
+import HeaderForClient from "@/components/layout/Header/HeaderForClient";
 
 import Image from "next/image";
 
@@ -281,7 +281,7 @@ export default function CartPage() {
   if (cartItems.length === 0) {
     return (
       <div className={styles.cart}>
-        <Header />
+        <HeaderForClient />
         <div className={styles.emptyCart}>
           <Image
             src="/icons/korzina.png"
@@ -318,7 +318,7 @@ export default function CartPage() {
 
   return (
     <div className={[styles.cartPage, "_container-bigger"].join(" ")}>
-      <Header />
+      <HeaderForClient />
       <div className={styles.cartPage__inner}>
         <h1 className={styles.cartTitle}>Корзина</h1>
         <div className={styles.cartContent}>
@@ -378,7 +378,8 @@ export default function CartPage() {
                         <span key={idx}>
                           {opt.group ? `${opt.group}: ` : ""}
                           {opt.value}
-                          {idx < (item.config?.length ?? 0) - 1 ? ", " : ""}<br />
+                          {idx < (item.config?.length ?? 0) - 1 ? ", " : ""}
+                          <br />
                         </span>
                       ))}
                     </div>
@@ -397,7 +398,12 @@ export default function CartPage() {
                   className={styles.removeBtn}
                   onClick={() => removeItem(item.id)}
                 >
-                  <Image src="/icons/trash.svg" alt="Удалить" width ={15} height={17}/>
+                  <Image
+                    src="/icons/trash.svg"
+                    alt="Удалить"
+                    width={15}
+                    height={17}
+                  />
                 </button>
               </div>
             ))}
@@ -524,7 +530,12 @@ export default function CartPage() {
                     />
                     {/* <span className={styles.radioCustom}></span> */}
                   </div>
-                  <Image src="/icons/inquiry.svg" alt="icon" width={32} height={32}/>
+                  <Image
+                    src="/icons/inquiry.svg"
+                    alt="icon"
+                    width={32}
+                    height={32}
+                  />
                   <div>
                     <div className={styles.paymentTitle}>Счёт на оплату</div>
                     <div className={styles.paymentDesc}>
@@ -545,7 +556,12 @@ export default function CartPage() {
                     value="freedompay"
                     onChange={(e) => setPaymentMethod(e.target.value)}
                   />
-                  <Image src="/icons/freedom.svg" alt="" width={32} height={32}/>
+                  <Image
+                    src="/icons/freedom.svg"
+                    alt=""
+                    width={32}
+                    height={32}
+                  />
                   <div>
                     <div className={styles.paymentTitle}>Freedom Pay</div>
                     <div className={styles.paymentDesc}>
@@ -565,7 +581,7 @@ export default function CartPage() {
                     value="kaspi"
                     onChange={(e) => setPaymentMethod(e.target.value)}
                   />
-                  <Image src="/icons/kaspi.svg" alt="" width={32} height={32}/>
+                  <Image src="/icons/kaspi.svg" alt="" width={32} height={32} />
                   <div>
                     <div className={styles.paymentTitle}>Kaspi</div>
                     <div className={styles.paymentDesc}>
