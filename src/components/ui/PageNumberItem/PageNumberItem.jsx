@@ -12,5 +12,3 @@ export default function PageNumberItem({ pageNumber, isSelected }) {
     </div>
   );
 }
-
-export { default as PageNumberItem } from "./PageNumberItem";

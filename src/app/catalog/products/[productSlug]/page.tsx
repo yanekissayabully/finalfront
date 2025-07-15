@@ -1,6 +1,7 @@
 // app/catalog/products/[productSlug]/page.tsx
 
 import { getProductBySlug, getAllProducts } from "@/services/product.service";
+import { getCategories } from "@/services/category.service";
 import ProductDetail from "./ProductDetail";
 import { Metadata } from "next";
 import { Suspense } from "react";
@@ -88,7 +89,12 @@ export async function generateMetadata({
 
 export default async function ProductPage({ params }: PageProps) {
   const { productSlug } = await params;
-  const productData = await getProductBySlug(productSlug);
+
+  // Получаем данные товара и категории для Header
+  const [productData, headerCategories] = await Promise.all([
+    getProductBySlug(productSlug),
+    getCategories(),
+  ]);
 
   if (!productData) {
     return <div>Товар не найден</div>;
@@ -96,7 +102,10 @@ export default async function ProductPage({ params }: PageProps) {
 
   return (
     <Suspense fallback={<div>Загрузка товара...</div>}>
-      <ProductDetail product={productData} />
+      <ProductDetail
+        product={productData}
+        headerCategories={headerCategories}
+      />
     </Suspense>
   );
 }

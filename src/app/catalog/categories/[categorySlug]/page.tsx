@@ -2,6 +2,7 @@ import {
   applyFilters,
   getCategoryFilters,
   getCategoryListingBySlug,
+  getCategories,
 } from "@/services/category.service";
 import CategoryPageClient from "./CategoryPageClient";
 import parseFiltersFromUrl from "@/utils/parseFiltersFromUrl";
@@ -90,9 +91,10 @@ export default async function CategoryPage({
   const currentPage = parseInt(page || "1", 10);
 
   // Получаем данные на этапе сборки с кешированием
-  const [categoryData, categoryFilters] = await Promise.all([
+  const [categoryData, categoryFilters, headerCategories] = await Promise.all([
     getCategoryListingBySlug(categorySlug, currentPage),
     getCategoryFilters(),
+    getCategories(),
   ]);
 
   if (!categoryData) {
@@ -121,6 +123,7 @@ export default async function CategoryPage({
         categorySlug={categoryData.slug}
         initialFilters={parsedFilters}
         products_length={products_length}
+        headerCategories={headerCategories}
       />
     </Suspense>
   );
