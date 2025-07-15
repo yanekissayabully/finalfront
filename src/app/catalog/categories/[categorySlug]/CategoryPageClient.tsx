@@ -3,11 +3,16 @@
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./CategoryPageClient.module.css";
-import Header from "@/components/layout/Header/Header";
+import HeaderClient from "@/components/layout/Header/HeaderClient";
 import BestOffers from "@/components/sections/BestOffers/BestOffers";
 import { ListingCategories } from "@/components/sections/ListingCategories/ListingCategories";
 import ButtonFilter from "@/components/ui/ButtonFilter/ButtonFilter";
-import { CategoryFilters, CategoryListItem, FilteredData } from "@/types/category";
+import {
+  CategoryFilters,
+  CategoryListItem,
+  FilteredData,
+  Category,
+} from "@/types/category";
 import Pagination from "@/components/shared/Pagination/Pagination";
 import FiltersModal from "@/components/sections/Filters/FiltersModal";
 import { ProductShort } from "@/types/product";
@@ -22,6 +27,7 @@ export default function CategoryPageClient({
   categorySlug,
   initialFilters,
   products_length,
+  headerCategories,
 }: {
   category: CategoryListItem;
   products: ProductShort[];
@@ -30,6 +36,7 @@ export default function CategoryPageClient({
   categorySlug: string;
   initialFilters: FilteredData;
   products_length: number;
+  headerCategories: Category[];
 }) {
   const allFilters = {
     icon: "/icons/filter/all.svg",
@@ -50,18 +57,22 @@ export default function CategoryPageClient({
   const toggleModal = () => {
     setIsModalOpen((prev) => (prev = !prev));
   };
-  const pagesNum = Math.ceil(
-    products_length
-    / 15);
+  const pagesNum = Math.ceil(products_length / 15);
 
-    // console.log("CategoryPageClient products", products, products.length);
+  // console.log("CategoryPageClient products", products, products.length);
 
   const listRef = useRef<HTMLDivElement>(null);
 
-  const [selectedSubcategory, setSelectedSubcategory] = useState<number | null>(null);
+  const [selectedSubcategory, setSelectedSubcategory] = useState<number | null>(
+    null
+  );
   const [selectedTags, setSelectedTags] = useState<number[]>([]);
-  const [filteredProducts, setFilteredProducts] = useState<ProductShort[]>(products || []);
-  const [filters, setFilters] = useState<FilteredData>(initialFilters || {} as FilteredData);
+  const [filteredProducts, setFilteredProducts] = useState<ProductShort[]>(
+    products || []
+  );
+  const [filters, setFilters] = useState<FilteredData>(
+    initialFilters || ({} as FilteredData)
+  );
   const [isLoading, setIsLoading] = useState(false);
 
   // Оптимизированная загрузка с кешированием
@@ -76,9 +87,11 @@ export default function CategoryPageClient({
       setIsLoading(true);
       try {
         const filtered = await applyFilters(filters, categorySlug, currentPage);
-        setFilteredProducts((filtered && Array.isArray(filtered.products)) ? filtered.products : []);
+        setFilteredProducts(
+          filtered && Array.isArray(filtered.products) ? filtered.products : []
+        );
       } catch (error) {
-        console.error('Ошибка загрузки товаров:', error);
+        console.error("Ошибка загрузки товаров:", error);
       } finally {
         setIsLoading(false);
       }
@@ -101,28 +114,30 @@ export default function CategoryPageClient({
   };
 
   const handleSubcategoryClick = (subcategoryId: number) => {
-    const newSubcategory = selectedSubcategory === subcategoryId ? null : subcategoryId;
+    const newSubcategory =
+      selectedSubcategory === subcategoryId ? null : subcategoryId;
     setSelectedSubcategory(newSubcategory);
-    
+
     // Быстрый переход без перезагрузки страницы
-    const url = newSubcategory 
+    const url = newSubcategory
       ? `/catalog/categories/${categorySlug}?subcategory=${newSubcategory}&page=1`
       : `/catalog/categories/${categorySlug}?page=1`;
     router.replace(url);
   };
 
   const handleTagClick = (tagId: number) => {
-    const newSelectedTags = selectedTags.includes(tagId) 
-      ? selectedTags.filter(id => id !== tagId) 
+    const newSelectedTags = selectedTags.includes(tagId)
+      ? selectedTags.filter((id) => id !== tagId)
       : [...selectedTags, tagId];
-    
+
     setSelectedTags(newSelectedTags);
-    
+
     // Оптимизированный переход
-    const tagQuery = newSelectedTags.length > 0 ? `&tags=${newSelectedTags.join(',')}` : '';
+    const tagQuery =
+      newSelectedTags.length > 0 ? `&tags=${newSelectedTags.join(",")}` : "";
     const url = `/catalog/categories/${categorySlug}?page=1${tagQuery}`;
     router.replace(url);
-  }
+  };
 
   // Оптимизированная фильтрация с debounce
   useEffect(() => {
@@ -130,14 +145,14 @@ export default function CategoryPageClient({
       let filtered = products;
 
       if (selectedSubcategory !== null) {
-        filtered = filtered.filter(product =>
+        filtered = filtered.filter((product) =>
           product.sub_categories.includes(selectedSubcategory)
         );
       }
 
       if (selectedTags.length > 0) {
-        filtered = filtered.filter(product =>
-          selectedTags.every(tagId => product.tags.includes(tagId))
+        filtered = filtered.filter((product) =>
+          selectedTags.every((tagId) => product.tags.includes(tagId))
         );
       }
 
@@ -157,7 +172,7 @@ export default function CategoryPageClient({
 
   return (
     <>
-      <Header />
+      <HeaderClient categories={headerCategories} />
       <div className={[styles.header, "_container-bigger"].join(" ")}>
         <div className={[styles.header__content, "_container"].join(" ")}>
           <div className={styles.header__title}>{category.name}</div>
@@ -190,14 +205,15 @@ export default function CategoryPageClient({
               />
             </ul>
             <span className={[styles.header__found].join(" ")}>
-                Найдено {category?.product_count}
+              Найдено {category?.product_count}
             </span>
 
             <FiltersModal
               categoryFilters={categoryFilters}
               isOpen={isModalOpen}
               onClose={() => setIsModalOpen(false)}
-              onApply={handleApplyFilters} />
+              onApply={handleApplyFilters}
+            />
             <ul
               className={[styles.header__searches, styles.searches].join(" ")}
             >
@@ -206,11 +222,15 @@ export default function CategoryPageClient({
               </span>
               {category?.popular_subcategories?.map((item, idx) => (
                 <li key={idx} className={styles.searches__item}>
-                  <a className={[
-                    styles.searches__link,
-                    (selectedSubcategory == item.id ? styles.searches__link_selected : '')
-                  ].join(' ')}
-                    onClick={() => handleSubcategoryClick(item.id)}>
+                  <a
+                    className={[
+                      styles.searches__link,
+                      selectedSubcategory == item.id
+                        ? styles.searches__link_selected
+                        : "",
+                    ].join(" ")}
+                    onClick={() => handleSubcategoryClick(item.id)}
+                  >
                     {item.name}
                   </a>
                 </li>
@@ -218,7 +238,7 @@ export default function CategoryPageClient({
             </ul>
           </div>
         </div>
-      </div >
+      </div>
       <BestOffers products={category.best_offers} isListing={true} />
       <div ref={listRef} className={styles["scroll-target"]}>
         {isLoading ? (
@@ -230,10 +250,7 @@ export default function CategoryPageClient({
         )}
       </div>
 
-      <Pagination
-        currentPage={currentPage}
-        totalPages={pagesNum}
-      />
+      <Pagination currentPage={currentPage} totalPages={pagesNum} />
     </>
   );
 }

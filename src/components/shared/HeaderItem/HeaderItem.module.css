@@ -33,6 +33,15 @@
   color:white;
 }
 
+.dropdownLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: inherit; /* или конкретные значения */
+  text-decoration: none;
+  color: inherit;
+}
+
 .dropdownItem {
   cursor: pointer;
   white-space: nowrap;
@@ -43,5 +52,9 @@
 }
 
 .dropdownItem:hover {
-  color: var(--accent-color)
+  color: var(--accent-color);
+}
+
+.categoryLink:active {
+  color: var(--accent-color);
 }

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "invalidate-cache": "node scripts/invalidate-cache.js"
   },
   "dependencies": {
     "@pbe/react-yandex-maps": "^1.2.5",
