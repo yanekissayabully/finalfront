@@ -15,6 +15,7 @@ export const CACHE_CONFIG = {
     CATEGORY_FILTERS: "category-filters",
     CATEGORY: (slug: string) => `category-${slug}`,
     PRODUCTS: "products",
+    PRODUCT: (slug: string) => `product-${slug}`,
     HOME: "home",
   },
 

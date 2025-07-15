@@ -20,6 +20,7 @@ export async function POST(request: NextRequest) {
       // Инвалидируем все основные теги
       revalidateTag("categories");
       revalidateTag("category-filters");
+      revalidateTag("products");
     }
 
     return NextResponse.json({

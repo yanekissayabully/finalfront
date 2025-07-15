@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 // Включаем статическую генерацию для этой страницы
-export const revalidate = 3600; // Ревалидация раз в час
+export const revalidate = 86400; // Ревалидация раз в сутки
 
 export default async function Home() {
   // Получаем данные на этапе сборки
@@ -26,6 +26,10 @@ export default async function Home() {
     // Получаем продукты для главной страницы
     const productsResponse = await fetch(`${API_URL}/catalog/home/`, {
       cache: "force-cache", // Кешируем на этапе сборки
+      next: {
+        revalidate: 86400, // Ревалидация раз в сутки
+        tags: ["home-products"], // Тег для invalidation
+      },
     });
     if (productsResponse.ok) {
       const productsData = await productsResponse.json();
@@ -39,6 +43,10 @@ export default async function Home() {
       `${API_URL}/catalog/home/categories/`,
       {
         cache: "force-cache", // Кешируем на этапе сборки
+        next: {
+          revalidate: 86400, // Ревалидация раз в сутки
+          tags: ["home-categories"], // Тег для invalidation
+        },
       }
     );
     if (categoriesResponse.ok) {
