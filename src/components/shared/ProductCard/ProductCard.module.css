@@ -49,7 +49,7 @@
 .product-card__image img {
   max-width: 100%;
   object-fit: contain; /* Changed from cover to contain */
-  object-position: center center; /* Changed from center -115px */
+  object-position: center -10px; /* Changed from center -115px */
   aspect-ratio: 0.8;
   display: block;
   width: 100%;
