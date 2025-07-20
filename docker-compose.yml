@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  leka-beauty:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      # Добавьте ваши переменные окружения здесь
+      - NEXT_PUBLIC_API_DOMAIN=${NEXT_PUBLIC_API_DOMAIN:-http://localhost:8000}
+    restart: unless-stopped
+    networks:
+      - leka-network
+    volumes:
+      - ./logs:/app/logs
+
+networks:
+  leka-network:
+    driver: bridge
