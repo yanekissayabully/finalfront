@@ -15,7 +15,7 @@ RUN npm config set fetch-retry-maxtimeout 120000
 # Копируем файлы зависимостей
 COPY package.json package-lock.json* ./
 RUN \
-    if [ -f package-lock.json ]; then npm ci --legacy-peer-deps --fetch-timeout=300000 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000; \
+    if [ -f package-lock.json ]; then npm ci --legacy-peer-deps; \
     else echo "Lockfile not found." && exit 1; \
     fi
 

@@ -1,16 +1,17 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   // Добавляем standalone для Docker
   output: "standalone",
   staticPageGenerationTimeout: 300,
   images: {
+    domains: ['leka-beauty-backend.s3.eu-north-1.amazonaws.com'],
     remotePatterns: [
       {
         protocol: "https",
         hostname: "leka-beauty-backend-bucket.s3.eu-north-1.amazonaws.com",
         pathname: "**",
       },
+
     ],
   },
   // Включаем статическую оптимизацию
@@ -19,7 +20,7 @@ const nextConfig: NextConfig = {
   },
   // Оптимизации для производительности
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    removeConsole: true, // Убираем console.log в продакшене
   },
   // Настройки кеширования
   async headers() {
