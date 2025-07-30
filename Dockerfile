@@ -24,7 +24,7 @@ ENV NEXT_TELEMETRY_DISABLED 1
 
 RUN npm run build
 
-# Продакшен образ, копируем только необходимые файлы
+# Продакшен образ, копируем только необходимые фай
 FROM base AS runner
 WORKDIR /app
 ENV NODE_OPTIONS=--max_old_space_size=4096
