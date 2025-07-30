@@ -6,6 +6,7 @@ import PageLoader from "@/components/layout/PageLoader/PageLoader"; // Import th
 import { Suspense } from "react";
 
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
   title: "Leka Beauty",
@@ -30,6 +31,7 @@ export default function RootLayout({
         <Subscribe />
         <Footer />
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );

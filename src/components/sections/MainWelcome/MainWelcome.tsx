@@ -31,7 +31,10 @@ interface MainWelcomeProps {
   categories?: CategoryWelcome[];
 }
 
-export default function MainWelcome({ products = [], categories = [] }: MainWelcomeProps) {
+export default function MainWelcome({
+  products = [],
+  categories = [],
+}: MainWelcomeProps) {
   const rightContent = <GeneralInfoRightUpper />;
   const rightContentDown = <GeneralInfoRightDown />;
   const leftContentDown = <GeneralInfoLeftDown />;
@@ -42,16 +45,20 @@ export default function MainWelcome({ products = [], categories = [] }: MainWelc
         <Header isBlur={false} />
         {products.length > 0 && <MainWelcomeClient products={products} />}
       </section>
-      <GeneralInfo className="" contentLeft={null} contentRight={rightContent} />
+      <GeneralInfo
+        className=""
+        contentLeft={null}
+        contentRight={rightContent}
+      />
       <InfoList />
       {categories.map((item, key) =>
         item.is_full_format ? (
           <ProductCatalog
             key={`catalog-${item.slug || item.id || key}`}
             title={item.name}
-            slug={item.slug || ''}
-            tags={
-              (item.subcategories || []).map((cat: {
+            slug={item.slug || ""}
+            tags={(item.subcategories || []).map(
+              (cat: {
                 id: number | string;
                 name: string;
                 group?: string;
@@ -60,14 +67,14 @@ export default function MainWelcome({ products = [], categories = [] }: MainWelc
                 is_toggle?: boolean;
                 // [key: string]: any;
               }) => ({
-                id: typeof cat.id === 'number' ? cat.id : Number(cat.id),
+                id: typeof cat.id === "number" ? cat.id : Number(cat.id),
                 name: cat.name,
-                group: cat.group || '',
+                group: cat.group || "",
                 priority: cat.priority || 0,
-                icon: cat.icon || '',
+                icon: cat.icon || "",
                 is_toggle: cat.is_toggle ?? false,
-              }))
-            }
+              })
+            )}
             products={item.products}
           />
         ) : (
@@ -83,5 +90,3 @@ export default function MainWelcome({ products = [], categories = [] }: MainWelc
     </>
   );
 }
-
-export { default as MainWelcome } from "./MainWelcome";

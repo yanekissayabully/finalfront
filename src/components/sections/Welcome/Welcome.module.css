@@ -30,7 +30,7 @@
     color: var(--general-color);
 
     white-space: normal; /* разрешаем перенос строк */
-  word-break: break-word; /* переносим длинные слова */
+    word-break: break-word; /* переносим длинные слова */
 }
 
 .welcome__title_short {
@@ -87,16 +87,17 @@
 
 .welcome__img {
     width: 100%;
-    max-width: 400px; /* или сколько хочешь */
+    max-width: 400px;
     margin: 0 auto;
-    aspect-ratio: 1/1 /* если хочешь конкретное соотношение */
+    aspect-ratio: 1/1;
+    
 }
 
 .welcome__img img {
     width: 100%;
-    height: auto;
+    /* height: auto; */
     object-fit: contain;
-    object-position: center -150px;
+    /* object-position: center -70px; */
 }
 
 

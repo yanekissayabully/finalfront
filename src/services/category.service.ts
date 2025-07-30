@@ -12,66 +12,23 @@ import {
   ProductsWithLength,
 } from "@/types/product";
 import axios from "axios";
+import { CACHE_CONFIG, createCacheConfig } from "@/lib/cache-config";
 
 const API_URL = process.env.NEXT_PUBLIC_API_DOMAIN;
 
-// Кеш для категорий
-let categoriesCache: Category[] | null = null;
-let cacheTimestamp: number | null = null;
-const CACHE_DURATION = 5 * 60 * 1000; // 5 минут
-
 export async function getCategories(): Promise<Category[]> {
   try {
-    // Проверяем кеш
-    const now = Date.now();
-    if (
-      categoriesCache &&
-      cacheTimestamp &&
-      now - cacheTimestamp < CACHE_DURATION
-    ) {
-      return categoriesCache;
-    }
-
-    const response = await axios.get<Category[]>(
-      `${API_URL}/catalog/categories/`,
-      {
-        timeout: 10000, // 10 seconds timeout
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-      }
+    const response = await fetch(`${API_URL}/catalog/categories/`, 
+      createCacheConfig(CACHE_CONFIG.TAGS.CATEGORIES, CACHE_CONFIG.REVALIDATE.CATEGORIES)
     );
 
-    // Обновляем кеш
-    categoriesCache = response.data;
-    cacheTimestamp = now;
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
 
-    return response.data;
+    const data = await response.json();
+    return data;
   } catch (error) {
-    // Возвращаем кешированные данные при ошибке, если они есть
-    if (categoriesCache) {
-      console.warn(
-        "Используются кешированные данные категорий из-за ошибки сети"
-      );
-      return categoriesCache;
-    }
-
-    // Проверяем тип ошибки для более детального логирования
-    if (axios.isAxiosError(error)) {
-      if (error.code === "ENOTFOUND" || error.code === "ECONNREFUSED") {
-        console.error("Сервер недоступен:", API_URL);
-      } else if (error.response) {
-        console.error(
-          "Ошибка сервера:",
-          error.response.status,
-          error.response.data
-        );
-      } else if (error.request) {
-        console.error("Запрос не получил ответ:", error.request);
-      }
-    }
-
     console.error("Ошибка при загрузке категорий:", error);
     throw new Error("Не удалось получить список категорий");
   }
@@ -109,11 +66,18 @@ export const getCategoryListingBySlug = async (
   currentPage: number
 ): Promise<CategoryListItem | null> => {
   try {
-    const response = await axios.get<CategoryListItem>(
-      `${API_URL}/catalog/categories/${slug}/listing/`
-      // `${API_URL}/catalog/categories/${slug}/listing/filters/?&min_price=&max_price=&material=&color=&page=${currentPage}`
+    const response = await fetch(
+      `${API_URL}/catalog/categories/${slug}/listing/`,
+      createCacheConfig(CACHE_CONFIG.TAGS.CATEGORY(slug), CACHE_CONFIG.REVALIDATE.CATEGORIES)
     );
-    return response.data;
+    
+    if (!response.ok) {
+      console.error(`Ошибка HTTP: ${response.status}`);
+      return null;
+    }
+    
+    const data = await response.json();
+    return data;
   } catch (error) {
     console.error(
       `Ошибка при получении товаров категории:${currentPage}`,
@@ -169,10 +133,18 @@ export const getWelcomeCategories = async (): Promise<CategoryWelcome[]> => {
 
 export const getCategoryFilters = async (): Promise<CategoryFilters | null> => {
   try {
-    const response = await axios.get<CategoryFilters>(
-      `${API_URL}/catalog/categories/listing/filters/attributes/`
+    const response = await fetch(
+      `${API_URL}/catalog/categories/listing/filters/attributes/`,
+      createCacheConfig(CACHE_CONFIG.TAGS.CATEGORY_FILTERS, CACHE_CONFIG.REVALIDATE.FILTERS)
     );
-    return response.data;
+    
+    if (!response.ok) {
+      console.error(`Ошибка HTTP при получении фильтров: ${response.status}`);
+      return null;
+    }
+    
+    const data = await response.json();
+    return data;
   } catch (err) {
     console.error("Ошибка при получении фильтров категории:", err);
     return null;

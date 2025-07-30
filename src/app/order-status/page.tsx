@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Header from "@/components/layout/Header/Header";
+import HeaderForClient from "@/components/layout/Header/HeaderForClient";
 // import Footer from "@/components/layout/Footer/Footer";
 import { ButtonOrange } from "@/components/ui/ButtonOrange/ButtonOrange";
 import styles from "./OrderStatus.module.css";
@@ -30,7 +30,7 @@ export default function OrderStatusPage() {
 
   return (
     <>
-      <Header />
+      <HeaderForClient />
       <main className={styles.status}>
         <h1 className={styles.title}>Статус Доставки</h1>
         <div className={styles.underline}></div>
@@ -59,7 +59,10 @@ export default function OrderStatusPage() {
         </div>
 
         {showModal && (
-          <ModalOrderStatus onClose={() => setShowModal(false)} items={demoItems} />
+          <ModalOrderStatus
+            onClose={() => setShowModal(false)}
+            items={demoItems}
+          />
         )}
       </main>
     </>
