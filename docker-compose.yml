@@ -1,21 +1,45 @@
 version: '3.8'
 
 services:
+  nginx-proxy:
+    image: jwilder/nginx-proxy
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+      - ./certs:/etc/nginx/certs:ro
+      - ./vhost.d:/etc/nginx/vhost.d
+      - ./html:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/conf.d/custom.conf:ro
+    restart: always
+
+  letsencrypt:
+    image: jrcs/letsencrypt-nginx-proxy-companion
+    container_name: nginx-proxy-le
+    environment:
+      NGINX_PROXY_CONTAINER: nginx-proxy
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./certs:/etc/nginx/certs
+      - ./vhost.d:/etc/nginx/vhost.d
+      - ./html:/usr/share/nginx/html
+    restart: always
+
   leka-beauty:
     build:
       context: .
       dockerfile: Dockerfile
-    ports:
-      - "3000:3000"
     environment:
+      - VIRTUAL_HOST=leka.leka-beauty.kz
+      - LETSENCRYPT_HOST=leka.leka-beauty.kz
+      - LETSENCRYPT_EMAIL=bkenenbaev30@gmail.com
       - NODE_ENV=production
-      # Добавьте ваши переменные окружения здесь
-      - NEXT_PUBLIC_API_DOMAIN=${NEXT_PUBLIC_API_DOMAIN:-http://localhost:8000}
-    restart: unless-stopped
-    networks:
-      - leka-network
-    volumes:
-      - ./logs:/app/logs
+      - PORT=3000
+    expose:
+      - "3000"
+    restart: always
 
 networks:
   leka-network:
