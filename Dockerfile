@@ -27,6 +27,8 @@ RUN npm run build
 # Продакшен образ, копируем только необходимые файлы
 FROM base AS runner
 WORKDIR /app
+ENV NODE_OPTIONS=--max_old_space_size=4096
+COPY --from=deps /app/node_modules ./node_modules
 
 ENV NODE_ENV production
 ENV NEXT_TELEMETRY_DISABLED 1

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Добавляем standalone для Docker
   output: "standalone",
+  staticPageGenerationTimeout: 300,
   images: {
     remotePatterns: [
       {
