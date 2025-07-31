@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   nginx-proxy:
-    image: jwilder/nginx-proxy
+    image: nginxproxy/nginx-proxy:latest
     container_name: nginx-proxy
     ports:
       - "80:80"
@@ -12,13 +12,12 @@ services:
       - ./certs:/etc/nginx/certs:ro
       - ./vhost.d:/etc/nginx/vhost.d
       - ./html:/usr/share/nginx/html
-      - ./nginx.conf:/etc/nginx/conf.d/custom.conf:ro
     restart: always
     networks:
       - leka-network
 
   letsencrypt:
-    image: jrcs/letsencrypt-nginx-proxy-companion
+    image: nginxproxy/acme-companion:latest
     container_name: nginx-proxy-le
     environment:
       NGINX_PROXY_CONTAINER: nginx-proxy
@@ -30,23 +29,28 @@ services:
     restart: always
     networks:
       - leka-network
+    depends_on:
+      - nginx-proxy
 
   leka-beauty:
     build:
       context: .
       dockerfile: Dockerfile
+    container_name: leka-beauty-app
     environment:
       - VIRTUAL_HOST=leka.leka-beauty.kz
       - LETSENCRYPT_HOST=leka.leka-beauty.kz
       - LETSENCRYPT_EMAIL=bkenenbaev30@gmail.com
       - NODE_ENV=production
       - PORT=3000
-      - NODE_OPTIONS=--max_old_space_size=4096
+      - HOSTNAME=0.0.0.0
     expose:
       - "3000"
     restart: always
     networks:
       - leka-network
+    depends_on:
+      - nginx-proxy
 
 networks:
   leka-network:
