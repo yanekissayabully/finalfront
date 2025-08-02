@@ -70,10 +70,8 @@ const ProductCard: React.FC<ProductShort> = ({
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   }
 
-  const image =
-    Array.isArray(images) && images[0]?.image
-      ? images[0].image
-      : "/products/chair1.png";
+  const mainImage = images.find((img) => img.type === "MAIN");
+  const image = mainImage?.image || "/products/chair1.png";
 
   if (!selectedColor) return null; 
 
