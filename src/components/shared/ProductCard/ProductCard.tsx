@@ -70,8 +70,10 @@ const ProductCard: React.FC<ProductShort> = ({
     return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   }
 
+  // Выбираем main фото, если его нет — front фото, если и его нет — дефолтное изображение
   const mainImage = images.find((img) => img.type === "MAIN");
-  const image = mainImage?.image || "/products/chair1.png";
+  const frontImage = images.find((img) => img.type === "FRONT");
+  const image = mainImage?.image || frontImage?.image || "/products/chair1.png";
 
   if (!selectedColor) return null; 
 
