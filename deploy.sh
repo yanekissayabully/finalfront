@@ -15,6 +15,11 @@ fi
 echo "🛑 Останавливаем текущие контейнеры..."
 docker-compose down
 
+# Очищаем старые образы и мусор
+echo "🧹 Очищаем неиспользуемые Docker образы..."
+docker image prune -f
+docker container prune -f
+
 # Собираем новый образ
 echo "🔨 Собираем новый Docker образ..."
 docker-compose build --no-cache
