@@ -26,6 +26,7 @@ services:
       - ./certs:/etc/nginx/certs
       - ./vhost.d:/etc/nginx/vhost.d
       - ./html:/usr/share/nginx/html
+      - acme:/etc/acme.sh
     restart: always
     networks:
       - leka-network
@@ -39,11 +40,11 @@ services:
     container_name: leka-beauty-app
     environment:
       - VIRTUAL_HOST=leka.leka-beauty.kz
-      - LETSENCRYPT_HOST=leka.leka-beauty.kz
-      - LETSENCRYPT_EMAIL=bkenenbaev30@gmail.com
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+      - NEXT_PUBLIC_API_URL=http://77.246.247.247:8000
+      - NEXT_PUBLIC_API_DOMAIN=http://77.246.247.247:8000
     dns:
       - 8.8.8.8
       - 8.8.4.4
@@ -59,3 +60,6 @@ services:
 networks:
   leka-network:
     driver: bridge
+
+volumes:
+  acme:
