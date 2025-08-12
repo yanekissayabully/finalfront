@@ -33,6 +33,9 @@ export default function Welcome({ product }: WelcomeProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalImage, setModalImage] = useState<string | null>(null);
   const [surcharges, setSurcharges] = useState<Array<{name: string, price: number}>>([]);
+  // Проверка наличия 3D модели
+  const has3DModel = product.model_url && product.model_url.trim() !== "";
+
   // Галерея изображений
   const galleryImages = product.images?.length 
     ? product.images.map(img => img.image) 
@@ -105,6 +108,13 @@ export default function Welcome({ product }: WelcomeProps) {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  // Переключение на галерею, если нет 3D модели
+  useEffect(() => {
+    if (!has3DModel && selectedView === "3d") {
+      setSelectedView("gallery");
+    }
+  }, [has3DModel, selectedView]);
+
   return (
     <main className={styles.welcome}>
       {/* Блок продукта */}
@@ -153,12 +163,14 @@ export default function Welcome({ product }: WelcomeProps) {
                 >
                   Галерея
                 </div>
-                <div
-                  className={`${styles.option__item} ${selectedView === "3d" ? styles.option__item_selected : ""}`}
-                  onClick={() => setSelectedView("3d")}
-                >
-                  Смотреть в 3D
-                </div>
+                {has3DModel && (
+                  <div
+                    className={`${styles.option__item} ${selectedView === "3d" ? styles.option__item_selected : ""}`}
+                    onClick={() => setSelectedView("3d")}
+                  >
+                    Смотреть в 3D
+                  </div>
+                )}
               </div>
 
               {/* Индикаторы слайдов */}
